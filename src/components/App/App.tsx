@@ -15,27 +15,30 @@ export default function App() {
   const [isLoading, setIsLoading] = useState(false);
   const [isError, setIsError] = useState(false);
   const [selectedPhoto, setSelectedPhoto] = useState<Photo | null>(null);
+
   const handleSearch = async (query: string) => {
     try {
       setIsLoading(true);
       setIsError(false);
       setPhotos([]);
-      const fetchPhotos = await getPhotos(query);
-      console.log(fetchPhotos);
-      if (fetchPhotos.length < 0) {
+      const fetchedPhotos = await getPhotos(query);
+      console.log(fetchedPhotos);
+      if (fetchedPhotos.length === 0) {
         toast.error("Photos for this request not founded");
         return;
       }
-      setPhotos(fetchPhotos);
+      setPhotos(fetchedPhotos);
     } catch {
       setIsError(true);
     } finally {
       setIsLoading(false);
     }
   };
+
   const handleSelect = (photo: Photo) => {
     setSelectedPhoto(photo);
   };
+
   return (
     <>
       <Section>

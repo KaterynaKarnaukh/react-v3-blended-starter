@@ -1,7 +1,8 @@
 import { dehydrate, HydrationBoundary, QueryClient } from '@tanstack/react-query';
-import PostDetailsClient from './PostPreview.client';
+import PostPreviewClient from './PostPreview.client';
 
 import { fetchPostById } from '@/lib/api';
+
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -20,7 +21,7 @@ export default async function PostPreview({ params }: Props) {
 
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
-      <PostDetailsClient />
+      <PostPreviewClient />
     </HydrationBoundary>
   );
 }
